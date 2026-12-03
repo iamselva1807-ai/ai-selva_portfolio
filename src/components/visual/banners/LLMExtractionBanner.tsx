@@ -5,8 +5,8 @@
  */
 const mono = {
   fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: 1.5,
+  fontSize: 12,
+  letterSpacing: 0,
 } as const;
 
 const rows = [
@@ -26,7 +26,7 @@ export default function LLMExtractionBanner({ className = "" }: { className?: st
     >
       <defs>
         <radialGradient id="llmx-glow" cx="432" cy="224" r="128" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.22" />
+          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.08" />
           <stop offset="1" stopColor="var(--color-signal)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="llmx-fade" cx="432" cy="224" r="128" gradientUnits="userSpaceOnUse">
@@ -49,7 +49,7 @@ export default function LLMExtractionBanner({ className = "" }: { className?: st
       <circle cx="432" cy="224" r="128" fill="url(#llmx-glow)" />
 
       {/* ── INPUT: pages that keep changing shape ── */}
-      <text x="56" y="88" fill="var(--color-ink-3)" {...mono}>PAGES</text>
+      <text x="56" y="88" fill="var(--color-ink-3)" {...mono}>Pages</text>
 
       {/* back page — previous layout (sidebar + top nav), dashed */}
       <rect x="56" y="104" width="152" height="200" rx="10" fill="none" stroke="var(--color-line-bright)" strokeWidth="1" strokeDasharray="4 5" strokeLinecap="round" />
@@ -77,7 +77,7 @@ export default function LLMExtractionBanner({ className = "" }: { className?: st
       <rect x="116" y="312" width="36" height="6" rx="3" fill="var(--color-ink-3)" opacity="0.25" />
       <rect x="184" y="312" width="28" height="6" rx="3" fill="var(--color-ink-3)" opacity="0.25" />
 
-      <text x="96" y="376" fill="var(--color-ink-3)" {...mono}>LAYOUT DRIFT</text>
+      <text x="96" y="376" fill="var(--color-ink-3)" {...mono}>Layout drift</text>
 
       {/* ── converging paths into the model ── */}
       <path d="M208 120 C 296 120, 304 224, 380 224" fill="none" stroke="var(--color-ink-3)" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="3 5" strokeLinecap="round" />
@@ -91,13 +91,13 @@ export default function LLMExtractionBanner({ className = "" }: { className?: st
       </g>
       <rect x="392" y="184" width="80" height="80" rx="12" fill="var(--color-surface-2)" stroke="var(--color-signal)" strokeOpacity="0.8" strokeWidth="1.5" />
       <rect x="404" y="196" width="56" height="56" rx="8" fill="var(--color-signal)" fillOpacity="0.08" stroke="var(--color-signal)" strokeOpacity="0.35" strokeWidth="1" />
-      <text x="432" y="228" textAnchor="middle" fill="var(--color-signal)" {...mono} fontSize={12}>llm</text>
+      <text x="432" y="228" textAnchor="middle" fill="var(--color-ink-2)" {...mono}>llm</text>
 
       {/* ── single clean output path ── */}
       <path d="M480 224 H554" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" markerEnd="url(#llmx-arrow)" />
 
       {/* ── RESULT: the fixed schema ── */}
-      <text x="544" y="120" fill="var(--color-ink-3)" {...mono}>SCHEMA</text>
+      <text x="544" y="120" fill="var(--color-signal)" {...mono}>Schema</text>
       <rect x="544" y="136" width="216" height="184" rx="12" fill="none" stroke="var(--color-signal)" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="4 6" strokeLinecap="round" />
 
       <rect x="560" y="152" width="184" height="152" rx="8" fill="var(--color-surface-2)" stroke="var(--color-line-bright)" strokeWidth="1" />
@@ -114,8 +114,8 @@ export default function LLMExtractionBanner({ className = "" }: { className?: st
           <rect key={`${r.y}-${x}`} x={x} y={r.y - 3} width={r.w[i]} height={6} rx={3} fill="var(--color-ink-3)" opacity={0.3} />
         )),
       )}
-      {/* newest record landing in the schema */}
-      <g className="animate-node">
+      {/* newest record in the schema (static) */}
+      <g>
         {cols.map((x, i) => (
           <rect key={`n${x}`} x={x} y={285} width={[32, 28, 40][i]} height={6} rx={3} fill="var(--color-signal)" opacity={0.75} />
         ))}

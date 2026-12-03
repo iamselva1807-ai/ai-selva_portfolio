@@ -8,7 +8,6 @@ import { roles, education, certifications } from "@/content/experience";
 import { site } from "@/content/site";
 import { buildPageMetadata } from "@/content/metadata";
 
-
 export const metadata: Metadata = buildPageMetadata({ route: "/about" });
 
 const current = roles[0];
@@ -23,7 +22,7 @@ export default function AboutPage() {
       <PageHeader
         index="02"
         label="About"
-        title="I build models somebody has to answer for."
+        title="I build models somebody has to answer for"
         lede={identity.aboutIntro}
       />
 
@@ -31,24 +30,20 @@ export default function AboutPage() {
         {/* ---------------- 01 · Orientation ---------------- */}
         <section
           aria-labelledby="orientation-heading"
-          className="py-14 sm:py-20"
+          className="py-16 sm:py-24"
         >
           <Reveal>
             <SectionLabel index="01">Orientation</SectionLabel>
           </Reveal>
 
-          <div className="mt-9 grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             {/* Portrait — constrained on phones so it never owns the screen */}
-            <Reveal className="relative mx-auto w-full max-w-[14rem] sm:max-w-[17rem] lg:max-w-none">
-              <div
-                aria-hidden="true"
-                className="aura top-[12%] left-1/2 hidden size-64 -translate-x-1/2 bg-signal/10 lg:block"
-              />
+            <Reveal className="mx-auto w-full max-w-56 sm:max-w-68 lg:max-w-none">
               <Portrait
                 rounded="arch"
                 priority
                 sizes="(max-width: 640px) 56vw, (max-width: 1024px) 272px, 360px"
-                className="relative aspect-4/5 w-full"
+                className="aspect-4/5 w-full"
               />
             </Reveal>
 
@@ -56,17 +51,17 @@ export default function AboutPage() {
             <div className="min-w-0">
               <h2
                 id="orientation-heading"
-                className="max-w-xl text-[length:var(--text-display-sm)] font-semibold text-ink"
+                className="max-w-xl text-[length:var(--text-display-sm)] font-medium text-ink"
               >
-                Where I am, and what I am building.
+                Where I am, and what I am building
               </h2>
 
               <RevealGroup
-                className="mt-9 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+                className="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2"
                 delay={0.05}
                 as="div"
               >
-                <RevealItem className="bg-surface/90 p-5">
+                <RevealItem className="bg-surface p-5">
                   <dl>
                     <dt className="mono-label">Currently</dt>
                     <dd className="mt-2 text-sm leading-snug text-ink">
@@ -81,7 +76,7 @@ export default function AboutPage() {
                   </dl>
                 </RevealItem>
 
-                <RevealItem className="bg-surface/90 p-5">
+                <RevealItem className="bg-surface p-5">
                   <dl>
                     <dt className="mono-label">Based in</dt>
                     <dd className="mt-2 text-sm leading-snug text-ink">
@@ -92,14 +87,12 @@ export default function AboutPage() {
                 </RevealItem>
 
                 {focusPanel && (
-                  <RevealItem className="bg-surface/90 p-5 sm:col-span-2">
+                  <RevealItem className="bg-surface p-5 sm:col-span-2">
                     <dl>
                       <dt className="mono-label">Focus</dt>
-                      <dd className="mt-3 flex flex-wrap gap-1.5">
+                      <dd className="mt-3 flex flex-wrap gap-2">
                         {focusPanel.entries.map((entry) => (
-                          <Tag key={entry} tone="signal">
-                            {entry}
-                          </Tag>
+                          <Tag key={entry}>{entry}</Tag>
                         ))}
                       </dd>
                     </dl>
@@ -118,26 +111,26 @@ export default function AboutPage() {
             <section
               key={section.heading}
               aria-labelledby={id}
-              className="border-t border-line/70 py-14 sm:py-20"
+              className="border-t border-line py-16 sm:py-24"
             >
               <Reveal>
                 <SectionLabel index={index}>Chapter</SectionLabel>
                 <h2
                   id={id}
-                  className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-semibold text-ink"
+                  className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-medium text-ink"
                 >
                   {section.heading}
                 </h2>
               </Reveal>
 
-              <Reveal delay={0.05} className="mt-7 max-w-2xl space-y-6">
+              <Reveal delay={0.05} className="mt-8 max-w-2xl space-y-6">
                 {section.body.map((paragraph, p) => (
                   <p
                     key={p}
                     className={
                       p === 0
-                        ? "text-[length:var(--text-fluid-lg)] leading-[1.7] text-ink-2"
-                        : "text-[length:var(--text-fluid-base)] leading-[1.75] text-ink-2"
+                        ? "text-[length:var(--text-fluid-lg)] leading-relaxed text-ink-2"
+                        : "text-[length:var(--text-fluid-base)] leading-relaxed text-ink-2"
                     }
                   >
                     {paragraph}
@@ -151,7 +144,7 @@ export default function AboutPage() {
         {/* ---------------- Credentials ---------------- */}
         <section
           aria-labelledby="credentials-heading"
-          className="border-t border-line/70 py-14 sm:py-20"
+          className="border-t border-line py-16 sm:py-24"
         >
           <Reveal>
             <SectionLabel
@@ -164,29 +157,29 @@ export default function AboutPage() {
             </SectionLabel>
             <h2
               id="credentials-heading"
-              className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-semibold text-ink"
+              className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-medium text-ink"
             >
-              Where the training came from.
+              Where the training came from
             </h2>
           </Reveal>
 
           <Reveal delay={0.05}>
-            <div className="mt-9 grid gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-2">
-              <div className="bg-surface/90 p-6 sm:p-8">
-                <h3 className="mono-label text-signal/80">Education</h3>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-2">
+              <div className="bg-surface p-6">
+                <h3 className="mono-label">Education</h3>
                 <dl className="mt-5 space-y-6">
                   {education.map((item) => (
                     <div
                       key={item.institution}
                       className="border-l border-line-2 pl-4"
                     >
-                      <dt className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
+                      <dt className="text-[0.9375rem] font-medium text-ink">
                         {item.qualification}
                       </dt>
-                      <dd className="mt-1.5 text-sm leading-snug text-ink-2">
+                      <dd className="mt-1 text-sm leading-snug text-ink-2">
                         {item.institution}
                       </dd>
-                      <dd className="mono-meta mt-1.5 text-ink-3">
+                      <dd className="mono-meta mt-1 text-ink-3">
                         {item.period} · {item.location}
                       </dd>
                     </div>
@@ -194,18 +187,18 @@ export default function AboutPage() {
                 </dl>
               </div>
 
-              <div className="bg-surface/90 p-6 sm:p-8">
-                <h3 className="mono-label text-signal/80">Certifications</h3>
+              <div className="bg-surface p-6">
+                <h3 className="mono-label">Certifications</h3>
                 <dl className="mt-5 space-y-6">
                   {certifications.map((item) => (
                     <div key={item.name} className="border-l border-line-2 pl-4">
-                      <dt className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
+                      <dt className="text-[0.9375rem] font-medium text-ink">
                         {item.name}
                       </dt>
-                      <dd className="mt-1.5 text-sm leading-snug text-ink-2">
+                      <dd className="mt-1 text-sm leading-snug text-ink-2">
                         {item.issuer}
                       </dd>
-                      <dd className="mono-meta mt-1.5 text-ink-3">
+                      <dd className="mono-meta mt-1 text-ink-3">
                         {item.period}
                       </dd>
                     </div>
@@ -216,7 +209,6 @@ export default function AboutPage() {
           </Reveal>
         </section>
       </div>
-
     </>
   );
 }

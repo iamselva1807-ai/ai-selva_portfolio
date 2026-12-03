@@ -23,8 +23,8 @@ const BARS = [40, 24, 48, 32, 16, 44, 28, 48, 20, 36];
 
 const label = {
   fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: 1.5,
+  fontSize: 12,
+  letterSpacing: 0,
 } as const;
 
 export default function FaceVerificationBanner({ className = "" }: { className?: string }) {
@@ -37,7 +37,7 @@ export default function FaceVerificationBanner({ className = "" }: { className?:
     >
       <defs>
         <radialGradient id="fvb-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.2" />
+          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.08" />
           <stop offset="1" stopColor="var(--color-signal)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="fvb-fade" cx="0.5" cy="0.5" r="0.5">
@@ -85,8 +85,8 @@ export default function FaceVerificationBanner({ className = "" }: { className?:
           ),
         )}
 
-        {/* Liveness scan — the single animated element */}
-        <g className="animate-node">
+        {/* Liveness scan line (static) */}
+        <g>
           <line x1="112" y1="232" x2="288" y2="232" stroke="url(#fvb-scan)" strokeWidth="1.5" strokeLinecap="round" />
           <line x1="112" y1="228" x2="112" y2="236" stroke="var(--color-signal)" strokeWidth="1" strokeLinecap="round" />
           <line x1="288" y1="228" x2="288" y2="236" stroke="var(--color-signal)" strokeWidth="1" strokeLinecap="round" />

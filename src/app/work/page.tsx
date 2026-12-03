@@ -16,11 +16,11 @@ export default function WorkPage() {
       <PageHeader
         index="04"
         label="Projects"
-        title="Four systems, built to be relied on."
+        title="Four systems, built to be relied on"
         lede="Each built for a workflow where a wrong answer has a cost."
       >
         <p className="mono-meta mt-6 flex items-start gap-2 text-ink-3">
-          <Lock aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.75} />
+          <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
           Company-owned work, shown at a conceptual level. Illustrations are original diagrams, not screenshots.
         </p>
       </PageHeader>

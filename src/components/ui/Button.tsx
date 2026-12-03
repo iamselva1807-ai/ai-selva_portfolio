@@ -6,16 +6,18 @@ import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
 
+// Hover is a surface change, press is a tiny scale down. Only colour,
+// background, border and transform transition — never everything.
 const base =
-  "group relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ease-[var(--ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-signal";
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-[0.9375rem] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-signal";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-signal text-void hover:bg-signal-bright hover:shadow-[0_0_28px_-6px_var(--color-signal)]",
+  // On a dark page the primary action is an off-white from the ramp with
+  // dark text; the accent stays free for the readout and the moments.
+  primary: "bg-ink text-void hover:bg-white",
   secondary:
-    "border border-line-2 bg-surface-2/50 text-ink backdrop-blur-sm hover:border-signal/40 hover:bg-surface-3/60 hover:text-signal-pale",
-  ghost:
-    "text-ink-2 hover:text-signal-bright",
+    "border border-line-2 bg-surface-2 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-line-bright hover:bg-surface-3",
+  ghost: "text-ink-2 hover:text-ink",
 };
 
 export function CTA({
@@ -63,19 +65,19 @@ export function CTA({
   );
 }
 
-/** Inline arrow that slides on hover — used on every "read more" affordance. */
+/** Inline arrow on every onward link. Nudges two pixels on hover, no more. */
 export function ArrowGlyph({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       className={cn(
-        "size-3.5 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1",
+        "size-4 transition-transform duration-150 ease-[var(--ease)] group-hover:translate-x-0.5",
         className,
       )}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >

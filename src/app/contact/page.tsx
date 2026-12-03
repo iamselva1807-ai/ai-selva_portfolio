@@ -12,10 +12,10 @@ import { contactChannels, site, type ContactChannel } from "@/content/site";
 export const metadata: Metadata = buildPageMetadata({ route: "/contact" });
 
 function ChannelIcon({ id }: { id: ContactChannel["id"] }) {
-  const cls = "size-5";
-  if (id === "email") return <Mail aria-hidden="true" className={cls} strokeWidth={1.6} />;
+  const cls = "size-4";
+  if (id === "email") return <Mail aria-hidden="true" className={cls} strokeWidth={1.5} />;
   if (id === "linkedin") return <LinkedInIcon className={cls} />;
-  return <Briefcase aria-hidden="true" className={cls} strokeWidth={1.6} />;
+  return <Briefcase aria-hidden="true" className={cls} strokeWidth={1.5} />;
 }
 
 export default function ContactPage() {
@@ -27,15 +27,12 @@ export default function ContactPage() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           {email && (
             <CTA href={email.href} variant="primary">
-              <Mail aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              <Mail aria-hidden="true" className="size-4" strokeWidth={1.5} />
               Email me
             </CTA>
           )}
-          <p className="mono-meta flex items-center gap-2 text-ink-3">
-            <span aria-hidden="true" className="relative flex size-1.5">
-              <span className="animate-node absolute inline-flex size-full rounded-full bg-signal" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-signal" />
-            </span>
+          <p className="mono-meta flex items-center gap-2">
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-signal" />
             {identity.availability}
           </p>
         </div>
@@ -45,35 +42,35 @@ export default function ContactPage() {
         <section aria-labelledby="contact-channels" className="py-14 sm:py-20">
           <Reveal>
             <SectionLabel index="01">Channels</SectionLabel>
-            <h2 id="contact-channels" className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-semibold text-ink">
-              Direct routes, no form.
+            <h2 id="contact-channels" className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-medium text-ink">
+              Direct routes, no form
             </h2>
           </Reveal>
 
-          <RevealGroup as="ul" className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          <RevealGroup as="ul" className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-card">
             {contactChannels.map((c) => (
               <RevealItem as="li" key={c.id}>
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                  className="group flex items-center gap-5 bg-surface/90 px-6 py-7 transition-colors duration-500 hover:bg-surface-2/90 focus-visible:-outline-offset-4 sm:px-8 sm:py-9"
+                  className="group flex items-center gap-5 bg-surface px-6 py-6 transition-colors duration-150 ease-[var(--ease)] hover:bg-surface-2 focus-visible:-outline-offset-4 sm:px-8 sm:py-8"
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-12 shrink-0 place-items-center rounded-xl border border-line-2 bg-void/50 text-ink-2 transition-[color,border-color,transform] duration-500 group-hover:-translate-y-0.5 group-hover:border-signal/40 group-hover:text-signal"
+                    className="grid size-11 shrink-0 place-items-center rounded-control border border-line-2 bg-void text-ink-3 transition-colors duration-150 ease-[var(--ease)] group-hover:text-ink"
                   >
                     <ChannelIcon id={c.id} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="mono-label block">{c.label}</span>
-                    <span className="mt-2 block text-[length:var(--text-fluid-lg)] font-medium tracking-[-0.02em] break-words text-ink transition-colors duration-300 group-hover:text-signal-pale">
+                    <span className="mt-2 block text-[length:var(--text-fluid-lg)] font-medium break-words text-ink">
                       {c.value}
                       {c.external && <span className="sr-only"> (opens in a new tab)</span>}
                     </span>
                   </span>
                   <span
                     aria-hidden="true"
-                    className="grid size-10 shrink-0 place-items-center rounded-full border border-line-2 text-ink-3 transition-[color,border-color] duration-300 group-hover:border-signal/40 group-hover:text-signal"
+                    className="grid size-10 shrink-0 place-items-center rounded-control border border-line-2 text-ink-3 transition-colors duration-150 ease-[var(--ease)] group-hover:text-ink"
                   >
                     {c.external ? <ArrowUpRight className="size-4" /> : <ArrowGlyph className="size-4" />}
                   </span>
@@ -86,7 +83,7 @@ export default function ContactPage() {
             <dl className="mt-12 grid gap-8 sm:grid-cols-2">
               <div>
                 <dt className="mono-label flex items-center gap-2">
-                  <MapPin aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
+                  <MapPin aria-hidden="true" className="size-4" strokeWidth={1.5} />
                   Based in
                 </dt>
                 <dd className="mt-3 text-[length:var(--text-fluid-base)] text-ink-2">{site.location}</dd>

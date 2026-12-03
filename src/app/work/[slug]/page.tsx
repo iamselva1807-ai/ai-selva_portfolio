@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PipelineDiagram from "@/components/visual/PipelineDiagram";
 import ProjectBanner from "@/components/visual/banners/ProjectBanner";
+import { Lock } from "lucide-react";
 import { TechLogo, hasTechLogo } from "@/components/ui/Icons";
 import ArchitectureDiagram from "@/components/visual/ArchitectureDiagram";
 import { SectionLabel, OwnershipBadge, Tag } from "@/components/ui/Label";
@@ -54,11 +55,11 @@ function Block({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-line/70 py-14 sm:py-20">
+    <section className="border-t border-line py-16 sm:py-24">
       <Reveal>
         <SectionLabel index={index}>{label}</SectionLabel>
         {title && (
-          <h2 className="mt-5 max-w-3xl text-[length:var(--text-display-sm)] font-semibold text-ink">
+          <h2 className="mt-5 max-w-3xl text-[length:var(--text-display-sm)] font-medium text-ink">
             {title}
           </h2>
         )}
@@ -94,9 +95,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         <Reveal>
           <Link
             href="/work"
-            className="group mono-meta inline-flex min-h-11 items-center gap-2 text-ink-3 transition-colors hover:text-signal"
+            className="group mono-meta inline-flex min-h-11 items-center gap-2 text-ink-3 transition-colors duration-150 ease-[var(--ease)] hover:text-ink"
           >
-            <ArrowGlyph className="rotate-180 group-hover:-translate-x-1" />
+            <ArrowGlyph className="rotate-180" />
             All work
           </Link>
 
@@ -107,19 +108,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             />
           </div>
 
-          <h1 className="ink-gradient mt-6 max-w-4xl text-[length:var(--text-display)] font-semibold">
+          <h1 className="mt-6 max-w-4xl text-[length:var(--text-display)] font-medium text-ink">
             {project.title}
           </h1>
-          <p className="mono-meta mt-3 text-signal/85">{project.subtitle}</p>
+          <p className="mono-meta mt-3 text-ink-3">{project.subtitle}</p>
 
-          <p className="mt-7 max-w-2xl text-[length:var(--text-fluid-lg)] leading-relaxed text-ink-2">
+          <p className="mt-6 max-w-2xl text-[length:var(--text-fluid-lg)] leading-relaxed text-ink-2">
             {project.tagline}
           </p>
         </Reveal>
 
         {/* Metadata readout */}
         <RevealGroup
-          className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
           delay={0.08}
         >
           {[
@@ -130,7 +131,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               : []),
             { label: "Ownership", value: project.ownership },
           ].map((item) => (
-            <RevealItem key={item.label} className="bg-surface/90 p-5">
+            <RevealItem key={item.label} className="bg-surface p-5">
               <p className="mono-label">{item.label}</p>
               <p className="mt-2 text-sm leading-snug text-ink-2">{item.value}</p>
             </RevealItem>
@@ -139,16 +140,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         <div className="mt-8 flex flex-wrap gap-2">
           {project.focus.map((f) => (
-            <Tag key={f} tone="signal">
-              {f}
-            </Tag>
+            <Tag key={f}>{f}</Tag>
           ))}
         </div>
       </header>
 
       <div className="shell">
         <Reveal>
-          <figure className="overflow-hidden rounded-3xl border border-line bg-[radial-gradient(120%_90%_at_50%_0%,var(--color-surface-2),var(--color-void))]">
+          <figure className="overflow-hidden rounded-panel border border-line bg-void-2">
             <ProjectBanner slug={project.slug} className="aspect-[16/9] h-auto w-full" />
             <figcaption className="mono-meta border-t border-line px-5 py-3 text-ink-3">
               Original conceptual illustration — not a screenshot of the production system.
@@ -159,38 +158,28 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <div className="shell">
         {/* ---------------- Challenge ---------------- */}
-        <Block index="01" label="The Challenge" title={project.challenge.heading}>
+        <Block index="01" label="The challenge" title={project.challenge.heading}>
           <Prose body={project.challenge.body} />
         </Block>
 
         {/* ---------------- Approach ---------------- */}
-        <Block index="02" label="The Approach" title={project.approach.heading}>
+        <Block index="02" label="The approach" title={project.approach.heading}>
           <Prose body={project.approach.body} />
           <PipelineDiagram steps={project.approach.pipeline} />
         </Block>
 
         {/* ---------------- Contribution ---------------- */}
-        <Block index="03" label="My Contribution" title="What I actually built.">
-          <RevealGroup className="mt-9 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <Block index="03" label="My contribution" title="What I actually built">
+          <RevealGroup className="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
             {project.contribution.map((c) => (
               <RevealItem
                 key={c.title}
-                className="group bg-surface/90 p-6 sm:last:odd:col-span-2 transition-colors duration-500 hover:bg-surface-2/90"
+                className="bg-surface p-6 sm:last:odd:col-span-2"
               >
-                <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-signal/60 transition-colors duration-500 group-hover:bg-signal"
-                  />
-                  <div>
-                    <h3 className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
-                      {c.detail}
-                    </p>
-                  </div>
-                </div>
+                <h3 className="text-[0.9375rem] font-medium text-ink">{c.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
+                  {c.detail}
+                </p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -199,8 +188,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         {/* ---------------- Architecture ---------------- */}
         <Block
           index="04"
-          label="High-Level Architecture"
-          title="How the pieces fit together."
+          label="High-level architecture"
+          title="How the pieces fit together"
         >
           <ArchitectureDiagram
             layers={project.architecture.layers}
@@ -214,13 +203,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {project.technologies.map((group) => (
               <RevealItem key={group.group}>
                 <p className="mono-label">{group.group}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line-2 bg-surface-2/60 px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] text-ink-2"
+                      className="inline-flex items-center gap-2 rounded-md border border-line-2 bg-surface-2 px-2 py-1 text-xs text-ink-2"
                     >
-                      {hasTechLogo(item) && <TechLogo name={item} className="size-3.5 text-ink-3" />}
+                      {hasTechLogo(item) && <TechLogo name={item} className="size-4 text-ink-3" />}
                       {item}
                     </span>
                   ))}
@@ -231,20 +220,20 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </Block>
 
         {/* ---------------- Outcomes ---------------- */}
-        <Block index="06" label="Outcome" title="What changed.">
-          <RevealGroup className={`mt-9 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${OUTCOME_COLS[project.outcomes.length] ?? OUTCOME_COLS[4]}`}>
+        <Block index="06" label="Outcome" title="What changed">
+          <RevealGroup className={`mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line ${OUTCOME_COLS[project.outcomes.length] ?? OUTCOME_COLS[4]}`}>
             {project.outcomes.map((o) => (
-              <RevealItem key={o.label} className="bg-surface/90 p-6">
-                <p className="text-[length:var(--text-fluid-xl)] font-semibold tracking-[-0.03em] text-balance text-signal-pale">
+              <RevealItem key={o.label} className="bg-surface p-6">
+                <p className="text-[length:var(--text-fluid-xl)] font-medium text-balance text-ink">
                   {o.value}
                 </p>
-                <p className="mt-2 text-sm font-medium text-ink">{o.label}</p>
+                <p className="mt-2 text-sm text-ink">{o.label}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-3">{o.note}</p>
               </RevealItem>
             ))}
           </RevealGroup>
 
-          <div className="mt-10 max-w-2xl space-y-5">
+          <div className="mt-12 max-w-2xl space-y-4">
             <p className="mono-label">What I took from it</p>
             {project.learnings.map((l, i) => (
               <p key={i} className="text-[0.9375rem] leading-relaxed text-ink-2">
@@ -255,32 +244,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </Block>
 
         {/* ---------------- Confidentiality ---------------- */}
-        <section className="border-t border-line/70 py-14">
+        <section className="border-t border-line py-16">
           <Reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-violet/20 bg-violet-abyss/30 p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <span
-                  aria-hidden="true"
-                  className="mt-1 grid size-7 shrink-0 place-items-center rounded-full border border-violet/35 bg-violet/10"
-                >
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="size-3.5 text-violet"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  >
-                    <rect x="3" y="7" width="10" height="6.5" rx="1.5" />
-                    <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="mono-label text-violet">Confidentiality</p>
-                  <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
-                    {project.confidentiality}
-                  </p>
-                </div>
-              </div>
+            <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+              <p className="mono-label flex items-center gap-2">
+                <Lock aria-hidden="true" className="size-4 shrink-0 text-ink-3" strokeWidth={1.5} />
+                Confidentiality
+              </p>
+              <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
+                {project.confidentiality}
+              </p>
             </div>
           </Reveal>
         </section>
@@ -288,7 +261,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       {/* ---------------- Prev / next ---------------- */}
       <nav aria-label="More case studies" className="shell pb-8">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
           {[
             { project: prev, dir: "Previous" as const },
             { project: next, dir: "Next" as const },
@@ -297,10 +270,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <Link
                 key={dir}
                 href={`/work/${p.slug}`}
-                className="group bg-surface/90 p-7 transition-colors duration-500 hover:bg-surface-2/90 focus-visible:-outline-offset-4"
+                className="group bg-surface p-6 transition-colors duration-150 ease-[var(--ease)] hover:bg-surface-2 focus-visible:-outline-offset-4"
               >
                 <span className="mono-label">{dir}</span>
-                <span className="mt-3 flex items-center gap-2 text-fluid-lg font-semibold tracking-[-0.025em] text-ink transition-colors group-hover:text-signal-pale">
+                <span className="mt-3 flex items-center gap-2 text-[length:var(--text-fluid-lg)] font-medium text-ink">
                   {p.title}
                   <ArrowGlyph />
                 </span>

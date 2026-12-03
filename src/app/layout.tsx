@@ -1,22 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/shell/Nav";
 import Footer from "@/components/shell/Footer";
-import Backdrop from "@/components/visual/Backdrop";
 import MotionProvider from "@/components/shell/MotionProvider";
 import RouteScrollReset from "@/components/shell/RouteScrollReset";
 import { seo } from "@/content/seo";
 import { site } from "@/content/site";
 
-const inter = Inter({
-  variable: "--font-inter",
+// IBM Plex: drawn for instruments and data, which is the site's character.
+// Two weights only — hierarchy comes from size and colour.
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-mono-jb",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
@@ -63,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#0a0c12",
   colorScheme: "dark",
 };
 
@@ -94,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} antialiased`}
+      className={`${plexSans.variable} ${plexMono.variable} antialiased`}
     >
       <body className="relative flex min-h-screen flex-col">
         <script
@@ -109,7 +111,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         <RouteScrollReset />
         <MotionProvider>
-          <Backdrop />
           <Nav />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}

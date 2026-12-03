@@ -24,8 +24,8 @@ const CONSUMERS = [140, 220, 300];
 
 const label = {
   fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: 1.5,
+  fontSize: 12,
+  letterSpacing: 0,
   fill: "var(--color-ink-3)",
 } as const;
 
@@ -39,8 +39,8 @@ export default function BehavioralBanner({ className = "" }: { className?: strin
     >
       <defs>
         <radialGradient id="bhv-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.22" />
-          <stop offset="0.6" stopColor="var(--color-signal-deep)" stopOpacity="0.08" />
+          <stop offset="0" stopColor="var(--color-signal)" stopOpacity="0.08" />
+          <stop offset="0.6" stopColor="var(--color-signal-deep)" stopOpacity="0.03" />
           <stop offset="1" stopColor="var(--color-signal-deep)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="bhv-lane" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="272" y2="0">
@@ -138,7 +138,7 @@ export default function BehavioralBanner({ className = "" }: { className?: strin
         <circle cx="544" cy="220" r="44" fill="none" stroke="var(--color-line-bright)" strokeWidth="1" strokeDasharray="2 6" strokeLinecap="round" />
         <circle cx="544" cy="220" r="32" fill="var(--color-surface-2)" stroke="var(--color-signal)" strokeWidth="1.5" />
         <circle cx="544" cy="220" r="20" fill="none" stroke="var(--color-signal-deep)" strokeWidth="1" />
-        <circle cx="544" cy="220" r="10" fill="var(--color-signal)" className="animate-node" />
+        <circle cx="544" cy="220" r="10" fill="var(--color-signal)" />
 
         {/* ---- Fan-out to identical consumers ---- */}
         {CONSUMERS.map((cy) => (

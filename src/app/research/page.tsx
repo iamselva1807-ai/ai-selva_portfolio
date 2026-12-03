@@ -30,16 +30,16 @@ export default function ResearchPage() {
       <PageHeader
         index="05"
         label="Research & Engineering"
-        title="What I asked, what I tried, what held up."
+        title="What I asked, what I tried, what held up"
         lede={researchIntro}
       >
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
           {format.map((part) => (
-            <div key={part.key} className="bg-surface/90 p-5">
-              <dt className="flex items-center gap-2.5">
+            <div key={part.key} className="bg-surface p-5">
+              <dt className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="grid size-5 shrink-0 place-items-center rounded border border-line-2 font-mono text-[length:var(--text-mono-xs)] leading-none text-ink-3"
+                  className="grid size-5 shrink-0 place-items-center rounded-md border border-line-2 font-mono text-[length:var(--text-mono-xs)] leading-none text-ink-3"
                 >
                   {part.key}
                 </span>
@@ -55,12 +55,12 @@ export default function ResearchPage() {
 
       <section aria-labelledby="lab-notes-heading" className="shell py-14 sm:py-20">
         <Reveal>
-          <SectionLabel index="01">Lab Notes</SectionLabel>
+          <SectionLabel index="01">Lab notes</SectionLabel>
           <h2
             id="lab-notes-heading"
-            className="mt-5 max-w-3xl text-[length:var(--text-display-sm)] font-semibold text-ink"
+            className="mt-5 max-w-3xl text-[length:var(--text-display-sm)] font-medium text-ink"
           >
-            Filter by what you came to read.
+            Filter by what you came to read
           </h2>
         </Reveal>
 

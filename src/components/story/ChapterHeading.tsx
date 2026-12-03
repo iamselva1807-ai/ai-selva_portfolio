@@ -22,14 +22,14 @@ export default function ChapterHeading({
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <SectionLabel index={index}>{label}</SectionLabel>
-          <h2 id={id} className="mt-5 max-w-2xl text-[length:var(--text-display-sm)] font-semibold text-balance text-ink">
+          <h2 id={id} className="mt-4 max-w-2xl text-[length:var(--text-display-sm)] font-medium text-balance text-ink">
             {title}
           </h2>
         </div>
         {link && (
           <Link
             href={link.href}
-            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-signal transition-colors hover:text-signal-bright"
+            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 transition-colors duration-150 ease-[var(--ease)] hover:text-ink"
           >
             {link.label}
             <ArrowGlyph />

@@ -38,8 +38,8 @@ const ROWS: Array<{ y: number; value: number; flagged: boolean }> = [
 
 const labelProps = {
   fontFamily: MONO,
-  fontSize: 11,
-  letterSpacing: 1.5,
+  fontSize: 12,
+  letterSpacing: 0,
   fill: "var(--color-ink-3)",
 } as const;
 
@@ -49,11 +49,11 @@ export default function DocumentBanner({ className = "" }: { className?: string 
       viewBox="0 0 800 450"
       className={className}
       role="img"
-      aria-label="Illustration: a slightly skewed scanned page with three regions framed by OCR bounding boxes, connected to a three-row structured record that is cross-checked against a source database, with one row flagged as a mismatch."
+      aria-label="Illustration: a slightly skewed scanned page with three regions framed by OCR bounding boxes, connected to a three-row structured record that is cross-checked against a source database, with one row outlined as a mismatch."
     >
       <defs>
         <radialGradient id="docb-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.14" />
+          <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.08" />
           <stop offset="100%" stopColor="var(--color-signal)" stopOpacity="0" />
         </radialGradient>
         <pattern id="docb-dots" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -128,18 +128,21 @@ export default function DocumentBanner({ className = "" }: { className?: string 
             fill="var(--color-surface-2)" stroke="var(--color-signal)" strokeWidth="1.5"
           />
           <rect x="472" y={row.y - 4} width="48" height="8" rx="4" fill="var(--color-ink-3)" fillOpacity="0.35" />
+          {/* A mismatch is shown by shape: hollow value bar, hollow end dot. */}
           <rect
             x="536" y={row.y - 4} width={row.value} height="8" rx="4"
-            fill={row.flagged ? "var(--color-violet)" : "var(--color-signal)"}
-            fillOpacity={row.flagged ? 0.6 : 0.75}
+            fill={row.flagged ? "none" : "var(--color-signal)"}
+            fillOpacity={row.flagged ? 1 : 0.75}
+            stroke={row.flagged ? "var(--color-ink-2)" : "none"}
+            strokeWidth="1"
           />
           {row.flagged ? (
             <>
               <rect
                 x="528" y={row.y - 12} width={row.value + 16} height="24" rx="8"
-                fill="none" stroke="var(--color-violet)" strokeWidth="1" strokeOpacity="0.8"
+                fill="none" stroke="var(--color-ink-2)" strokeWidth="1" strokeDasharray="3 4"
               />
-              <circle cx="648" cy={row.y} r="4" fill="var(--color-violet)" className="animate-node" />
+              <circle cx="648" cy={row.y} r="4" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.5" />
             </>
           ) : (
             <circle cx="648" cy={row.y} r="3" fill="var(--color-signal)" fillOpacity="0.8" />
@@ -153,7 +156,7 @@ export default function DocumentBanner({ className = "" }: { className?: string 
         fill="none" stroke="var(--color-ink-3)" strokeOpacity="0.7"
         strokeWidth="1" strokeDasharray="4 6" strokeLinecap="round"
       />
-      <circle cx="672" cy="184" r="2.5" fill="var(--color-violet)" />
+      <circle cx="672" cy="184" r="3" fill="none" stroke="var(--color-ink-2)" strokeWidth="1.5" />
       <text x="616" y="376" {...labelProps}>cross-check</text>
 
       {/* ---- Source database ---- */}

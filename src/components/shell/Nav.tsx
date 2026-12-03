@@ -14,6 +14,11 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+// Secondary control: hairline, raised surface, control radius. Shared by the
+// Resume action and the menu button so the header has one button style.
+const control =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-line-2 bg-surface-2 text-sm font-medium text-ink transition-colors duration-150 ease-[var(--ease)] hover:border-line-bright hover:bg-surface-3";
+
 /**
  * The site's one Resume action. It lives in the header at every breakpoint —
  * labelled on desktop, icon-only beside the menu button on phones — and opens
@@ -26,13 +31,9 @@ function ResumeAction({ compact = false }: { compact?: boolean }) {
       target="_blank"
       rel="noreferrer noopener"
       aria-label={compact ? "Resume (PDF, opens in a new tab)" : undefined}
-      className={cn(
-        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-2 bg-surface-2/60 text-[0.8125rem] font-medium text-ink backdrop-blur-sm",
-        "transition-[color,border-color,background-color] duration-300 hover:border-signal/45 hover:bg-surface-3/70 hover:text-signal-pale",
-        compact ? "w-11" : "px-4",
-      )}
+      className={cn(control, compact ? "w-11" : "px-4")}
     >
-      <FileText aria-hidden="true" className="size-4 text-signal transition-transform duration-300 group-hover:-translate-y-px" strokeWidth={1.75} />
+      <FileText aria-hidden="true" className="size-4 text-ink-2" strokeWidth={1.5} />
       {!compact && (
         <>
           Resume
@@ -117,49 +118,33 @@ export default function Nav() {
     <>
       <a
         href="#main"
-        className="sr-only-focusable fixed top-3 left-3 z-[70] rounded-full bg-signal px-4 py-2 text-sm font-medium text-void"
+        className="sr-only-focusable fixed top-3 left-3 z-[70] rounded-control bg-ink px-4 py-2 text-sm font-medium text-void"
       >
         Skip to content
       </a>
 
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ease-[var(--ease-out-expo)]",
-          scrolled ? "py-2.5" : "py-4",
+          "fixed inset-x-0 top-0 z-50 border-b py-3 transition-colors duration-200 ease-[var(--ease)]",
+          scrolled || open ? "border-line bg-void/85" : "border-transparent bg-transparent",
         )}
       >
-        {/* Soft scrim: headings passing underneath stay legible without the
-            floating nav turning into a solid bar. */}
-        <div
-          aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 -top-8 h-[calc(100%+4.5rem)] transition-opacity duration-500",
-            "bg-gradient-to-b from-void via-void/92 to-transparent backdrop-blur-[7px]",
-            "[mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]",
-            scrolled ? "opacity-100" : "opacity-0",
-          )}
-        />
-        <nav aria-label="Primary" className="relative shell-wide flex items-center justify-between gap-3">
+        <nav aria-label="Primary" className="shell-wide flex items-center justify-between gap-3">
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="group flex min-w-0 items-center gap-2.5 rounded-full py-1 pr-2"
+            className="flex min-h-11 min-w-0 items-center gap-3 rounded-control pr-2"
             aria-label={`${site.name} — home`}
           >
             <OrbitMark />
-            <span className="truncate text-[1.0625rem] font-semibold tracking-[-0.025em] text-ink sm:text-[1.1875rem]">
+            <span className="truncate text-base font-medium text-ink sm:text-lg">
               Selvakumar
               <span className="hidden text-ink-3 sm:inline lg:hidden xl:inline"> Manoharan</span>
             </span>
           </Link>
 
           {/* Desktop links */}
-          <div
-            className={cn(
-              "hidden items-center gap-0.5 rounded-full border p-1 transition-[background-color,border-color] duration-500 lg:flex",
-              scrolled ? "border-line bg-surface/70 backdrop-blur-xl" : "border-transparent bg-transparent",
-            )}
-          >
+          <div className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -168,18 +153,11 @@ export default function Nav() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative whitespace-nowrap rounded-full px-3 py-1.5 text-[0.8125rem] font-medium transition-colors duration-300 xl:px-3.5",
-                    active ? "text-void" : "text-ink-2 hover:text-ink",
+                    "inline-flex min-h-9 items-center whitespace-nowrap rounded-control px-3 text-sm transition-colors duration-150 ease-[var(--ease)]",
+                    active ? "bg-surface-2 font-medium text-ink" : "text-ink-2 hover:text-ink",
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 rounded-full bg-signal shadow-[0_0_18px_-6px_var(--color-signal)]"
-                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
@@ -199,9 +177,13 @@ export default function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls={open ? "mobile-nav" : undefined}
-              className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/70 px-4 text-[0.8125rem] font-medium text-ink backdrop-blur-xl transition-colors hover:border-line-bright lg:hidden"
+              className={cn(control, "px-4 lg:hidden")}
             >
-              {open ? <X aria-hidden="true" className="size-4" strokeWidth={1.75} /> : <Menu aria-hidden="true" className="size-4" strokeWidth={1.75} />}
+              {open ? (
+                <X aria-hidden="true" className="size-4 text-ink-2" strokeWidth={1.5} />
+              ) : (
+                <Menu aria-hidden="true" className="size-4 text-ink-2" strokeWidth={1.5} />
+              )}
               {open ? "Close" : "Menu"}
             </button>
           </div>
@@ -215,22 +197,17 @@ export default function Nav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 lg:hidden"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 bg-void lg:hidden"
             role="dialog"
             aria-label="Site menu"
           >
-            <div aria-hidden="true" className="absolute inset-0 bg-void/94 backdrop-blur-xl" onClick={() => setOpen(false)} />
-            <motion.div
+            <div
               ref={panelRef}
-              initial={{ y: -16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -12, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-[var(--shell-pad)] pt-24 pb-10"
+              className="flex h-full flex-col overflow-y-auto overscroll-contain px-[var(--shell-pad)] pt-24 pb-10"
             >
               <div className="m-auto w-full">
-                <ul className="space-y-1">
+                <ul>
                   {navItems.map((item) => {
                     const active = isActive(pathname, item.href);
                     return (
@@ -240,35 +217,35 @@ export default function Nav() {
                           onClick={() => setOpen(false)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex items-baseline gap-4 border-b border-line/70 py-3.5 text-[1.375rem] font-medium tracking-[-0.03em] transition-colors",
-                            active ? "text-signal" : "text-ink hover:text-signal-pale",
+                            "flex items-baseline gap-4 border-b border-line py-3 text-[1.25rem] font-medium transition-colors duration-150 ease-[var(--ease)]",
+                            active ? "text-ink" : "text-ink-2 hover:text-ink",
                           )}
                         >
-                          <span className="mono-label w-6 shrink-0 tabular-nums">{item.index}</span>
+                          <span className="mono-label w-6 shrink-0">{item.index}</span>
                           {item.label}
                         </Link>
                       </li>
                     );
                   })}
                 </ul>
-                <ul className="mt-8 flex flex-col gap-3">
+                <ul className="mt-8 flex flex-col gap-2">
                   {contactChannels.map((c) => (
                     <li key={c.id}>
                       <a
                         href={c.href}
                         onClick={() => setOpen(false)}
                         {...(c.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                        className="mono-meta inline-flex items-center gap-1.5 text-ink-2 transition-colors hover:text-signal"
+                        className="mono-meta inline-flex min-h-9 items-center gap-2 text-ink-2 transition-colors duration-150 ease-[var(--ease)] hover:text-ink"
                       >
                         {c.id === "email" ? c.value : c.label}
-                        {c.external && <ArrowUpRight aria-hidden="true" className="size-3.5" />}
+                        {c.external && <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />}
                         {c.external && <span className="sr-only"> (opens in a new tab)</span>}
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

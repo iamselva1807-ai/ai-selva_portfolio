@@ -47,7 +47,7 @@ export default function LabNotes({
 
   const transition = reduced
     ? { duration: 0 }
-    : { duration: 0.24, ease: [0.16, 1, 0.3, 1] as const };
+    : { duration: 0.2, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
     <div>
@@ -69,19 +69,12 @@ export default function LabNotes({
                 aria-pressed={isActive}
                 onClick={() => setActive(category)}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[length:var(--text-mono-xs)] tracking-[0.1em] uppercase transition-all duration-300 ease-[var(--ease-out-expo)]",
+                  "inline-flex min-h-11 items-center gap-2 rounded-control border px-4 font-mono text-[length:var(--text-mono-xs)] transition-colors duration-150 ease-[var(--ease)]",
                   isActive
-                    ? "border-signal/45 bg-signal/10 text-signal-bright shadow-[0_0_22px_-10px_var(--color-signal)]"
-                    : "border-line-2 bg-surface-2/50 text-ink-2 hover:border-line-bright hover:bg-surface-3/60 hover:text-ink",
+                    ? "border-line-bright bg-surface-3 text-ink"
+                    : "border-line-2 bg-surface-2 text-ink-2 hover:border-line-bright hover:text-ink",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "size-1.5 shrink-0 rounded-full transition-colors duration-300",
-                    isActive ? "bg-signal" : "bg-ink-4",
-                  )}
-                />
                 {category}
                 <span className="tabular-nums text-ink-3">{count}</span>
               </button>
@@ -91,7 +84,7 @@ export default function LabNotes({
 
         <p
           aria-hidden="true"
-          className="mono-meta shrink-0 tabular-nums text-ink-3 sm:pt-2"
+          className="mono-meta shrink-0 sm:pt-3"
         >
           {visible.length} / {notes.length} notes
         </p>
@@ -124,26 +117,20 @@ export default function LabNotes({
               >
                 <article
                   aria-labelledby={headingId}
-                  className="group relative overflow-hidden rounded-2xl border border-line bg-surface/90 transition-colors duration-500 ease-[var(--ease-out-expo)] hover:border-line-bright hover:bg-surface-2/70"
+                  className="rounded-card border border-line bg-surface shadow-card transition-colors duration-150 ease-[var(--ease)] hover:border-line-bright"
                 >
-                  {/* Soft hover glow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-28 -right-20 size-72 rounded-full bg-signal/8 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
-                  />
-
-                  <div className="relative grid gap-7 p-5 sm:p-8 lg:grid-cols-[13rem_1fr] lg:gap-10">
+                  <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[13rem_1fr] lg:gap-10">
                     {/* Rail: the quiet metadata column */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:block lg:self-start lg:border-r lg:border-line lg:pr-8">
-                      <span className="font-mono text-[length:var(--text-fluid-xl)] leading-none tabular-nums text-ink-3 transition-colors duration-500 group-hover:text-ink-3">
+                      <span className="font-mono text-[length:var(--text-fluid-xl)] leading-none tabular-nums text-ink-3">
                         {note.index}
                       </span>
 
-                      <span className="lg:mt-5 lg:block">
+                      <span className="lg:mt-4 lg:block">
                         <Tag>{note.category}</Tag>
                       </span>
 
-                      <span className="mono-meta inline-flex items-center gap-2 text-ink-3 lg:mt-4 lg:flex">
+                      <span className="mono-meta inline-flex items-center gap-2 lg:mt-4 lg:flex">
                         <span
                           aria-hidden="true"
                           className={cn(
@@ -155,10 +142,10 @@ export default function LabNotes({
                       </span>
 
                       {note.companyWork && (
-                        <span className="mono-meta inline-flex items-center gap-2 text-violet/90 lg:mt-2.5 lg:flex">
+                        <span className="mono-meta inline-flex items-center gap-2 lg:mt-2 lg:flex">
                           <span
                             aria-hidden="true"
-                            className="size-1.5 shrink-0 rounded-full bg-violet"
+                            className="size-1.5 shrink-0 rounded-full bg-ink-3"
                           />
                           Company work
                         </span>
@@ -169,41 +156,34 @@ export default function LabNotes({
                     <div className="min-w-0">
                       <h3
                         id={headingId}
-                        className="text-[length:var(--text-fluid-xl)] font-semibold tracking-[-0.03em] text-ink"
+                        className="text-[length:var(--text-fluid-xl)] font-medium text-ink"
                       >
                         {note.title}
                       </h3>
 
-                      <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line">
+                      <dl className="mt-6 grid gap-px overflow-hidden rounded-control border border-line bg-line">
                         {PARTS.map((part) => {
                           const isLearning = part.key === "L";
                           return (
                             <div
                               key={part.key}
                               className={cn(
-                                "p-5 sm:p-6",
-                                isLearning
-                                  ? "bg-surface-3/55"
-                                  : "bg-surface-2/70",
+                                "p-5",
+                                isLearning ? "bg-surface-2" : "bg-surface",
                               )}
                             >
-                              <dt className="flex items-center gap-2.5">
+                              <dt className="flex items-center gap-2">
                                 <span
                                   aria-hidden="true"
                                   className={cn(
-                                    "grid size-5 shrink-0 place-items-center rounded border font-mono text-[length:var(--text-mono-xs)] leading-none",
-                                    isLearning
-                                      ? "border-signal/30 bg-signal/10 text-signal"
-                                      : "border-line-2 text-ink-3",
+                                    "grid size-5 shrink-0 place-items-center rounded-md border border-line-2 font-mono text-[length:var(--text-mono-xs)] leading-none",
+                                    isLearning ? "text-ink" : "text-ink-3",
                                   )}
                                 >
                                   {part.key}
                                 </span>
                                 <span
-                                  className={cn(
-                                    "mono-label",
-                                    isLearning && "text-signal/80",
-                                  )}
+                                  className={cn("mono-label", isLearning && "text-ink-2")}
                                 >
                                   {part.label}
                                 </span>
@@ -223,7 +203,7 @@ export default function LabNotes({
 
                       <ul
                         aria-label={`Tags for ${note.title}`}
-                        className="mt-5 flex flex-wrap gap-1.5"
+                        className="mt-5 flex flex-wrap gap-2"
                       >
                         {note.tags.map((tag) => (
                           <li key={tag}>

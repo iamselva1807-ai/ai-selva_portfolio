@@ -13,6 +13,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Three.js scenes update geometry buffers and object transforms
+    // imperatively inside useFrame — the one place React's immutability
+    // rule has no bearing. Everything else in these files is still linted.
+    files: ["src/components/three/scenes/**"],
+    rules: { "react-hooks/immutability": "off" },
+  },
 ]);
 
 export default eslintConfig;
