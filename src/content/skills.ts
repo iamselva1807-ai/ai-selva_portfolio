@@ -32,17 +32,23 @@ export const skillGroups: SkillGroup[] = [
       "Neural Networks",
       "PyTorch",
       "Scikit-learn",
-      "Transfer Learning"
+      "Transfer Learning",
+      "CNNs",
+      "Knowledge Distillation",
+      "Synthetic Data",
+      "Data Augmentation"
     ]
   },
   {
     "name": "Computer Vision",
-    "description": "Turning an image into a decision — identity, liveness, document content.",
+    "description": "Turning an image into a decision — identity, liveness, document content, and the person in the frame.",
     "skills": [
       "Computer Vision",
       "OpenCV",
       "Image Preprocessing",
       "Image Classification",
+      "Image Segmentation",
+      "Alpha Matting",
       "Embeddings",
       "Similarity Matching",
       "OCR",
@@ -59,6 +65,7 @@ export const skillGroups: SkillGroup[] = [
       "Asynchronous Processing",
       "JSON Schema Design",
       "ONNX Runtime",
+      "ONNX Export",
       "Model Inference",
       "Model Deployment",
       "Docker",

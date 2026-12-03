@@ -20,7 +20,7 @@ export default function ContactChapter() {
       <Reveal>
         <div className="rounded-panel border border-line bg-surface shadow-card px-6 py-16 text-center sm:px-12 sm:py-24">
           <div className="flex justify-center">
-            <SectionLabel index="09">Contact</SectionLabel>
+            <SectionLabel index="10">Contact</SectionLabel>
           </div>
           <h2 id="contact-title" className="mx-auto mt-6 max-w-2xl text-[length:var(--text-display)] font-medium text-balance text-ink">
             {identity.contactHeadline}

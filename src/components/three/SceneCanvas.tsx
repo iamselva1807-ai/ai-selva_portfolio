@@ -83,6 +83,9 @@ export default function SceneCanvas({
       </div>
       {live && (
         <Canvas
+          // Flat colours: the scenes use exact palette values, and R3F's default
+          // ACES tone mapping warmed near-white points toward amber.
+          flat
           dpr={[1, 1.5]}
           frameloop={visible && !reduced ? "always" : "demand"}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

@@ -1,9 +1,9 @@
 import ScrollScene, { type Beat } from "@/components/three/ScrollScene";
-import { FaceCloudStill, DocumentUnfoldStill, EmbeddingSpaceStill } from "@/components/three/scenes/stills";
+import { MatteStill, FaceCloudStill, DocumentUnfoldStill, EmbeddingSpaceStill } from "@/components/three/scenes/stills";
 import { getProject } from "@/content/projects";
 
 /**
- * What the systems do, as three scroll-scrubbed 3D scenes. Every beat is a
+ * What the systems do, as four scroll-scrubbed 3D scenes. Every beat is a
  * stage from a case study's own pipeline — label and explanation verbatim —
  * so the scenes illustrate the resume rather than adding to it.
  */
@@ -21,9 +21,22 @@ export default function SystemsChapter() {
   return (
     <>
       <ScrollScene
+        id="matte"
+        chapter="VisionMatte"
+        index="04"
+        label="What the systems do"
+        title="One selfie becomes a soft matte, hair edges intact"
+        beats={beatsFrom("visionmatte", [0, 2, 3, 5])}
+        sceneKey="matte"
+        fallback={<MatteStill />}
+        sceneLabel="A person and a cluttered background start as one grey field of points; the person separates and the background recedes, a soft band of hair-edge points lights up, and the background falls out of focus behind a clean cut-out"
+        link={{ href: "/work/visionmatte", label: "VisionMatte case study" }}
+        verdict="Soft matte returned in about 120 ms on CPU"
+      />
+      <ScrollScene
         id="face"
         chapter="Face verification"
-        index="04"
+        index="05"
         label="What the systems do"
         title="One selfie becomes a decision a bank can act on"
         beats={beatsFrom("face-verification", [0, 1, 2, 4])}
@@ -36,7 +49,7 @@ export default function SystemsChapter() {
       <ScrollScene
         id="document"
         chapter="Document verification"
-        index="05"
+        index="06"
         label="What the systems do"
         title="A scanned land record becomes data a bank can lend against"
         beats={beatsFrom("document-intelligence", [0, 2, 3, 4])}
@@ -49,7 +62,7 @@ export default function SystemsChapter() {
       <ScrollScene
         id="embedding"
         chapter="Matching"
-        index="06"
+        index="07"
         label="What the systems do"
         title="Where the operating point sits is a risk decision"
         beats={beatsFrom("face-verification", [3, 4, 5])}

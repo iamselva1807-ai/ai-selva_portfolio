@@ -33,7 +33,7 @@ export const seo: Seo = {
     {
       "route": "/work",
       "title": "Projects",
-      "description": "Selected work: face recognition and liveness detection, Tamil land-record document verification, and behavioral fingerprinting for fraud and trust risk."
+      "description": "Selected work: VisionMatte, an in-house person-matting model; face recognition and liveness detection; Tamil land-record document verification; and behavioral fingerprinting for fraud and trust risk."
     },
     {
       "route": "/research",
