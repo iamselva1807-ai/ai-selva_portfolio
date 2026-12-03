@@ -19,7 +19,7 @@ export default function PageHeader({
     <header className="shell pt-32 pb-12 sm:pt-40 sm:pb-16">
       <Reveal as="header">
         <SectionLabel index={index}>{label}</SectionLabel>
-        <h1 className="ink-gradient mt-6 max-w-4xl text-[length:var(--text-display)] font-semibold">
+        <h1 className="mt-6 max-w-4xl text-[length:var(--text-display)] font-medium text-ink">
           {title}
         </h1>
         {lede && (
@@ -29,7 +29,7 @@ export default function PageHeader({
         )}
         {children}
       </Reveal>
-      <div className="rule-fade mt-12" />
+      <div className="mt-12 border-b border-line" />
     </header>
   );
 }

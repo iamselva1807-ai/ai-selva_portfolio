@@ -14,7 +14,7 @@
  * The disk is a thin Keplerian disk from the ISCO (3 r_s) outward. Its gas is
  * relativistically Doppler-beamed and gravitationally redshifted, so the side
  * orbiting toward the camera is brighter and hotter. Colour follows the site's
- * palette: white-hot → cyan → violet as the disk cools.
+ * palette: white-hot → pale cyan → signal → deep cyan as the disk cools.
  *
  * Transparent wherever light escapes, so the page's own star field shows
  * through around the black hole.
@@ -31,6 +31,7 @@ precision highp float;
 uniform vec2  uRes;
 uniform float uTime;
 uniform vec2  uLook;     // pointer offset, -1..1, smoothed on the CPU
+uniform float uBoost;    // pointer speed 0..1, decays on the CPU; lifts emission
 uniform float uSteps;    // integration budget (quality tier)
 
 out vec4 fragColor;
@@ -62,11 +63,12 @@ float fbm(vec2 p) {
 }
 
 // The site palette as a temperature ramp:
-// violet-abyss → violet-deep → signal-deep → signal → signal-pale → white
+// signal-abyss → signal-deep → signal-deep → signal → signal-pale → white
+// (one hue, cyan, from its darkest step up to white-hot).
 vec3 ramp(float t) {
   t = clamp(t, 0.0, 1.0);
-  vec3 c0 = vec3(0.102, 0.090, 0.204);
-  vec3 c1 = vec3(0.290, 0.263, 0.627);
+  vec3 c0 = vec3(0.039, 0.165, 0.200);
+  vec3 c1 = vec3(0.078, 0.459, 0.549);
   vec3 c2 = vec3(0.078, 0.459, 0.549);
   vec3 c3 = vec3(0.208, 0.784, 0.910);
   vec3 c4 = vec3(0.796, 0.949, 0.980);
@@ -115,7 +117,7 @@ vec4 disk(vec3 p, vec3 dir, float r) {
   float edge = smoothstep(R_IN * 0.96, R_IN * 1.15, r)
              * (1.0 - smoothstep(R_OUT * 0.55, R_OUT, r));
 
-  vec3  col = ramp(temp) * I * 1.6 * edge;
+  vec3  col = ramp(temp) * I * 1.6 * edge * (1.0 + 0.25 * uBoost);
   float a   = clamp(I * 1.2, 0.0, 0.95) * edge;
   return vec4(col, a);
 }
@@ -126,8 +128,8 @@ void main() {
   // Camera just above the disk plane — nearly edge-on, the angle that makes
   // the far side of the disk arc over and under the shadow.
   float D    = 24.0;
-  float incl = radians(84.5) - uLook.y * radians(2.5);
-  float az   = uLook.x * radians(5.0);
+  float incl = radians(84.5) - uLook.y * radians(4.0);
+  float az   = uLook.x * radians(8.0);
   vec3  cam  = D * vec3(sin(incl) * sin(az), cos(incl), -sin(incl) * cos(az));
   vec3  fw   = normalize(-cam);
   vec3  rt   = normalize(cross(vec3(0.0, 1.0, 0.0), fw));

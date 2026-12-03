@@ -4,7 +4,7 @@ export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 export const alt = "Selvakumar Manoharan";
 
-/** Home-screen icon for iOS, which ignores SVG favicons. */
+/** Home-screen icon for iOS, which ignores SVG favicons. The flat orbit mark. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -15,31 +15,22 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#050507",
+          background: "#0a0c12",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 104,
-            height: 104,
-            borderRadius: 999,
-            border: "2px solid #1c2630",
-            background: "radial-gradient(circle at 50% 50%, #0c2b33 0%, #050507 70%)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              width: 36,
-              height: 36,
-              borderRadius: 999,
-              background: "#35c8e8",
-            }}
+        <svg width="128" height="128" viewBox="0 0 32 32">
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="14"
+            ry="5.5"
+            fill="none"
+            stroke="#a3a9b8"
+            strokeWidth="1.25"
+            transform="rotate(-28 16 16)"
           />
-        </div>
+          <circle cx="16" cy="16" r="3.5" fill="#eef0f5" />
+        </svg>
       </div>
     ),
     size,

@@ -57,14 +57,14 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
                 href={`/#${c.id}`}
                 aria-current={on ? "true" : undefined}
                 aria-label={c.label}
-                className="group pointer-events-auto relative flex min-h-8 items-center rounded-full py-1 pr-1 pl-3"
+                className="group pointer-events-auto relative flex min-h-8 items-center py-1 pr-1 pl-3"
               >
                 <span
                   aria-hidden="true"
                   className={cn(
                     // Out of flow and click-through: only the dash is a target.
-                    "mono-label pointer-events-none absolute top-1/2 right-full mr-1 -translate-y-1/2 whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100",
-                    on && "text-signal/90",
+                    "mono-label pointer-events-none absolute top-1/2 right-full mr-1 -translate-y-1/2 whitespace-nowrap opacity-0 transition-opacity duration-150 ease-[var(--ease)] group-hover:opacity-100 group-focus-visible:opacity-100",
+                    on && "text-ink",
                   )}
                 >
                   {/* Numbered to match the chapter labels: the introduction has none. */}
@@ -73,8 +73,8 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "block h-px rounded-full transition-[width,background-color] duration-500",
-                    on ? "w-7 bg-signal" : "w-3.5 bg-ink-3 group-hover:w-5 group-hover:bg-ink-2",
+                    "block h-px transition-[width,background-color] duration-150 ease-[var(--ease)]",
+                    on ? "w-6 bg-ink" : "w-3 bg-ink-4 group-hover:bg-ink-2",
                   )}
                 />
               </a>

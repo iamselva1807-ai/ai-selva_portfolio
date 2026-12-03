@@ -30,16 +30,16 @@ export default function NotFound() {
 
         <p
           aria-hidden="true"
-          className="mt-8 font-mono text-[length:var(--text-display-lg)] leading-none font-medium tracking-[-0.04em] text-ink-3 tabular-nums"
+          className="mt-8 font-mono text-[length:var(--text-display-lg)] leading-none font-medium text-ink-3 tabular-nums"
         >
           404
         </p>
 
         <h1
           id="not-found-title"
-          className="ink-gradient mt-7 max-w-3xl text-[length:var(--text-display-sm)] font-semibold"
+          className="mt-8 max-w-3xl text-[length:var(--text-display-sm)] font-medium text-ink"
         >
-          This page is off the star chart.
+          This page is off the star chart
         </h1>
 
         <p className="mt-5 max-w-xl text-[length:var(--text-fluid-base)] leading-relaxed text-ink-2">
@@ -48,7 +48,7 @@ export default function NotFound() {
           the site is still exactly where you left it.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <CTA href="/" variant="primary">
             Back to home
             <ArrowGlyph />
@@ -59,15 +59,15 @@ export default function NotFound() {
         </div>
       </Reveal>
 
-      <div className="rule-fade mt-14" />
+      <div className="mt-16 border-b border-line" />
 
       <RevealGroup
         as="div"
-        className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
+        className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3"
         delay={0.06}
       >
         {readout.map((row) => (
-          <RevealItem key={row.term} className="bg-surface/90 p-5">
+          <RevealItem key={row.term} className="bg-surface p-5">
             <dl>
               <dt className="mono-label">{row.term}</dt>
               <dd className="mt-2 text-sm leading-snug text-ink-2">
@@ -79,11 +79,11 @@ export default function NotFound() {
       </RevealGroup>
 
       <Reveal delay={0.12}>
-        <p className="mono-meta mt-8 text-ink-3">
+        <p className="mono-meta mt-8">
           Or write to{" "}
           <a
             href={`mailto:${site.email}`}
-            className="text-ink-3 underline decoration-line-bright underline-offset-4 transition-colors hover:text-signal hover:decoration-signal/60"
+            className="text-ink-2 underline decoration-line-bright underline-offset-4 transition-colors duration-150 ease-[var(--ease)] hover:text-ink"
           >
             {site.email}
           </a>{" "}

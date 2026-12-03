@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { identity } from "@/content/identity";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -10,31 +11,11 @@ export const alt = `${site.name} — ${site.role}`;
  * CSS: every element with more than one child carries an explicit
  * `display: "flex"` and `flexDirection`, all colours are literal hex, and no
  * external font or image is fetched.
+ *
+ * Quiet by design — the page's ink ramp, the name, the headline, one cyan
+ * readout tick. The mark is the same flat orbit as the header.
  */
-
-/** Constellation nodes, in the 1200x630 canvas coordinate space. */
-const nodes = [
-  { x: 882, y: 138, r: 5 },
-  { x: 1012, y: 96, r: 7 },
-  { x: 1122, y: 176, r: 4 },
-  { x: 958, y: 232, r: 6 },
-  { x: 1074, y: 292, r: 4 },
-  { x: 846, y: 266, r: 4 },
-];
-
-const edges = [
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [3, 4],
-  [2, 4],
-  [0, 5],
-  [5, 3],
-] as const;
-
 export default function OpengraphImage() {
-  const nameLines = site.name.toUpperCase().split(" ");
-
   return new ImageResponse(
     (
       <div
@@ -44,143 +25,78 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          position: "relative",
-          padding: "68px 80px",
-          backgroundColor: "#050507",
-          backgroundImage:
-            "radial-gradient(900px circle at 62% -10%, #123a46 0%, #0a1620 38%, #050507 72%)",
+          padding: "64px 80px",
+          backgroundColor: "#0a0c12",
+          color: "#eef0f5",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Constellation motif */}
-        <svg
-          width={size.width}
-          height={size.height}
-          viewBox="0 0 1200 630"
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          {edges.map(([a, b]) => (
-            <line
-              key={`${a}-${b}`}
-              x1={nodes[a].x}
-              y1={nodes[a].y}
-              x2={nodes[b].x}
-              y2={nodes[b].y}
-              stroke="#14758c"
-              strokeWidth="1.5"
+        {/* Mark + wordmark */}
+        <div style={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
+          <svg width="48" height="48" viewBox="0 0 32 32">
+            <ellipse
+              cx="16"
+              cy="16"
+              rx="14"
+              ry="5.5"
+              fill="none"
+              stroke="#a3a9b8"
+              strokeWidth="1.25"
+              transform="rotate(-28 16 16)"
             />
-          ))}
-          {nodes.map((n, i) => (
-            <circle
-              key={i}
-              cx={n.x}
-              cy={n.y}
-              r={n.r}
-              fill={i === 1 || i === 3 ? "#35c8e8" : "#1f8ca6"}
-            />
-          ))}
-        </svg>
-
-        {/* Top rule */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 24,
-              letterSpacing: "0.34em",
-              color: "#a7adb8",
-              fontWeight: 600,
-            }}
-          >
-            {site.initials}
-          </div>
-          <div
-            style={{
-              fontSize: 20,
-              letterSpacing: "0.26em",
-              color: "#707784",
-            }}
-          >
-            {site.location.toUpperCase()}
+            <circle cx="16" cy="16" r="3.5" fill="#eef0f5" />
+          </svg>
+          <div style={{ marginLeft: 16, fontSize: 28, fontWeight: 500, color: "#eef0f5" }}>
+            {site.name}
           </div>
         </div>
 
-        {/* Name + role */}
+        {/* Headline block */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          {nameLines.map((line) => (
+          <div style={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
+            <div style={{ width: 20, height: 2, backgroundColor: "#35c8e8" }} />
             <div
-              key={line}
               style={{
-                fontSize: 104,
-                lineHeight: 1.04,
-                letterSpacing: "-0.045em",
-                color: "#f5f7fa",
-                fontWeight: 700,
+                marginLeft: 12,
+                fontSize: 22,
+                color: "#7a8296",
+                fontFamily: "monospace",
               }}
             >
-              {line}
+              {site.role}
             </div>
-          ))}
-
+          </div>
           <div
             style={{
-              width: 92,
-              height: 3,
-              marginTop: 34,
-              backgroundColor: "#35c8e8",
-            }}
-          />
-
-          <div
-            style={{
-              marginTop: 26,
-              fontSize: 27,
-              letterSpacing: "0.2em",
-              color: "#35c8e8",
-              fontFamily: "monospace",
+              marginTop: 24,
+              maxWidth: 900,
+              fontSize: 76,
+              lineHeight: 1.05,
+              letterSpacing: "-0.02em",
+              fontWeight: 500,
+              color: "#eef0f5",
             }}
           >
-            {site.role.toUpperCase()}
+            {identity.heroHeadline.replace(/\.$/, "")}
           </div>
         </div>
 
-        {/* Bottom rule */}
+        {/* Footer rule */}
         <div
           style={{
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #1c1f28",
-            paddingTop: 26,
+            borderTop: "1px solid #242837",
+            paddingTop: 24,
+            fontSize: 20,
+            color: "#7a8296",
+            fontFamily: "monospace",
           }}
         >
-          <div
-            style={{
-              fontSize: 20,
-              letterSpacing: "0.1em",
-              color: "#707784",
-              fontFamily: "monospace",
-            }}
-          >
-            {site.url.replace("https://", "")}
-          </div>
-          <div
-            style={{
-              fontSize: 20,
-              letterSpacing: "0.22em",
-              color: "#4e5562",
-              fontFamily: "monospace",
-            }}
-          >
-            PORTFOLIO
-          </div>
+          <div>{site.url.replace("https://", "")}</div>
+          <div>{site.location}</div>
         </div>
       </div>
     ),

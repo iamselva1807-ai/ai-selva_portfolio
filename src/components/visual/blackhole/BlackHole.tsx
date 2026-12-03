@@ -106,6 +106,7 @@ export default function BlackHole({
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uLook = gl.getUniformLocation(prog, "uLook");
+    const uBoost = gl.getUniformLocation(prog, "uBoost");
     const uSteps = gl.getUniformLocation(prog, "uSteps");
 
     const narrow = window.innerWidth < 768;
@@ -130,16 +131,21 @@ export default function BlackHole({
     let lookY = 0;
     let targetX = 0;
     let targetY = 0;
+    // Pointer speed lifts the disk's emission a little, then decays each
+    // frame — the disk brightens as the cursor moves and settles as it rests.
+    let boost = 0;
     const start = performance.now();
     // A fixed moment for the reduced-motion still, chosen for a pleasing disk.
     const STILL_T = 37;
 
     const draw = (t: number) => {
-      lookX += (targetX - lookX) * 0.06;
-      lookY += (targetY - lookY) * 0.06;
+      lookX += (targetX - lookX) * 0.08;
+      lookY += (targetY - lookY) * 0.08;
+      boost *= 0.94;
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, t);
       gl.uniform2f(uLook, lookX, lookY);
+      gl.uniform1f(uBoost, boost);
       gl.uniform1f(uSteps, TIERS[tier].steps);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -149,9 +155,24 @@ export default function BlackHole({
     setReady(true);
 
     const coarse = window.matchMedia("(pointer: coarse)").matches;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let lastPointerT = 0;
     const onPointer = (e: PointerEvent) => {
       targetX = (e.clientX / window.innerWidth - 0.5) * 2;
       targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      // Speed in viewport widths per second, clamped so a flick never flares.
+      const now = e.timeStamp;
+      if (lastPointerT) {
+        const dt = Math.max(now - lastPointerT, 8);
+        const dx = (e.clientX - lastPointerX) / window.innerWidth;
+        const dy = (e.clientY - lastPointerY) / window.innerWidth;
+        const speed = (Math.hypot(dx, dy) / dt) * 1000;
+        boost = Math.min(1, Math.max(boost, speed * 0.6));
+      }
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      lastPointerT = now;
     };
     const allowPointer = interactive && !coarse && !reduced;
     if (allowPointer) window.addEventListener("pointermove", onPointer, { passive: true });
@@ -254,7 +275,7 @@ export default function BlackHole({
       role="img"
       aria-label={label}
       className={cn(
-        "block h-full w-full transition-opacity duration-[1200ms] ease-[var(--ease-out-expo)]",
+        "block h-full w-full transition-opacity duration-300 ease-[var(--ease)]",
         ready ? "opacity-100" : "opacity-0",
         className,
       )}
@@ -272,10 +293,10 @@ function BlackHoleFallback({ className, label }: { className?: string; label: st
           <stop offset="100%" stopColor="var(--color-signal)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="bhf-disk" x1="0" x2="1">
-          <stop offset="0%" stopColor="var(--color-violet)" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--color-signal-deep)" stopOpacity="0" />
           <stop offset="30%" stopColor="var(--color-signal-pale)" stopOpacity="0.9" />
           <stop offset="70%" stopColor="var(--color-signal)" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="var(--color-violet)" stopOpacity="0" />
+          <stop offset="100%" stopColor="var(--color-signal-deep)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <ellipse cx="400" cy="250" rx="300" ry="190" fill="url(#bhf-glow)" />

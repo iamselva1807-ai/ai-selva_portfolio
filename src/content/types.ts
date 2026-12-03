@@ -12,7 +12,7 @@ export type Project = {
   slug: string;
   title: string;
   subtitle: string;
-  ownership: "Company Project" | "Personal Project";
+  ownership: "Company project" | "Personal project";
   ownershipNote: string;
   category: string;
   period: string;

@@ -1,67 +1,78 @@
 @import "tailwindcss";
 
-/* Wide but short desktop screens (1024x768, 1280x720, 1366x768): pinned
-   chapters tighten so they fit beneath the fixed header. */
+/* Wide but short desktop screens (1024x768, 1280x720, 1366x768): the pinned
+   pipeline chapter tightens so it fits beneath the fixed header. */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 52rem));
 
 /* ============================================================
-   DESIGN SYSTEM — "Digital Observatory"
-   Deep space black · luminous particles · cyan signal · subtle violet
+   DESIGN SYSTEM — "Observatory"
+   One ink-tinted neutral ramp, one accent, two text weights.
+   The richness lives in two moments — the black hole and the
+   verification pipeline. Everything around them stays quiet.
    Dark-only by design. Every token lives here.
    ============================================================ */
 
 @theme {
-  /* ---- Surfaces: layered void, never flat black ---- */
-  --color-void: #050507;
-  --color-void-2: #08090e;
-  --color-surface: #0a0b10;
-  --color-surface-2: #0e1017;
-  --color-surface-3: #14171f;
+  /* ---- Surfaces: the ink ramp. Tinted toward night, never a colour on its own ---- */
+  --color-void: #0a0c12;      /* page */
+  --color-void-2: #07080d;    /* deepest — the hero scene and scrims */
+  --color-surface: #10131a;   /* card */
+  --color-surface-2: #151924; /* raised */
+  --color-surface-3: #1b2030; /* active row, input */
 
-  /* ---- Hairlines ---- */
-  --color-line: #1c1f28;
-  --color-line-2: #272b36;
-  --color-line-bright: #353a48;
+  /* ---- Hairlines: primary text at roughly 8 / 12 / 18% over the page ---- */
+  --color-line: #1b1e27;
+  --color-line-2: #242837;
+  --color-line-bright: #303546;
 
-  /* ---- Text ---- */
-  --color-ink: #f5f7fa;
-  --color-ink-2: #a7adb8;
-  --color-ink-3: #868d9a;
-  /* Decorative only — too low-contrast for text. Use ink-3 for muted copy. */
-  --color-ink-4: #4e5562;
+  /* ---- Text: three roles ---- */
+  --color-ink: #eef0f5;
+  --color-ink-2: #a3a9b8;
+  --color-ink-3: #7a8296;
+  /* Decorative only — inactive ticks and dots. Never text. */
+  --color-ink-4: #4a5160;
 
-  /* ---- Signal: electric cyan ---- */
+  /* ---- Signal: the one accent in the chrome ---- */
   --color-signal: #35c8e8;
   --color-signal-bright: #7ddcf0;
   --color-signal-pale: #cbf2fa;
   --color-signal-deep: #14758c;
   --color-signal-abyss: #0a2a33;
 
-  /* ---- Secondary: restrained violet ---- */
-  --color-violet: #8b82f0;
-  --color-violet-deep: #4a43a0;
-  --color-violet-abyss: #1a1734;
+  /* ---- Verdict: amber, for the decision moments only (a match, a response,
+     a field that checks out). Never on chrome. ---- */
+  --color-verdict: #f0a63a;
+  --color-verdict-bright: #f7c468;
+  --color-verdict-deep: #8a5a14;
+  --color-verdict-abyss: #2a1d08;
+
+  /* ---- Depth: soft, neutral, in-palette. Cards sit a step above the page. ---- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -20px rgba(0, 0, 0, 0.6);
+  --shadow-card-raised: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
 
   /* ---- Fonts ---- */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* ---- Fluid editorial type scale ---- */
-  --text-micro: 0.6875rem;
-  --text-mono-xs: 0.6875rem;
-  --text-mono-sm: 0.75rem;
-  --text-fluid-sm: clamp(0.875rem, 0.84rem + 0.17vw, 0.9375rem);
-  --text-fluid-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
-  --text-fluid-lg: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
-  --text-fluid-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.625rem);
-  --text-display-sm: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
-  --text-display: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem);
-  --text-display-lg: clamp(2.75rem, 1.5rem + 5.6vw, 6.5rem);
+  /* ---- Type scale ---- */
+  --text-micro: 0.75rem;
+  --text-mono-xs: 0.75rem;                                        /* 12 */
+  --text-mono-sm: 0.8125rem;                                      /* 13 */
+  --text-fluid-sm: 0.875rem;                                      /* 14 */
+  --text-fluid-base: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);     /* 15–16 */
+  --text-fluid-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);     /* 18–20 */
+  --text-fluid-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);       /* 20–24 */
+  --text-display-sm: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);     /* 28–36 */
+  --text-display: clamp(2.25rem, 1.75rem + 2.2vw, 3rem);          /* 36–48 */
+  --text-display-lg: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);       /* 40–72 */
 
-  /* ---- Motion ---- */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ---- Radius by size. Nested radius = outer − padding, never below 4 ---- */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  /* ---- Motion: one curve for everything ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---- Layout rhythm ---- */
   --shell-max: 76rem;
@@ -89,7 +100,7 @@
        window stays the scroll container. Setting this on <body> instead
        silently turns the body into its own scroller and breaks window.scrollY. */
     overflow-x: clip;
-    /* In-page chapter links (/#projects) land below the floating header. */
+    /* In-page chapter links (/#projects) land below the fixed header. */
     scroll-padding-top: 5.5rem;
   }
 
@@ -98,17 +109,22 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-fluid-base);
-    line-height: 1.65;
-    letter-spacing: -0.005em;
+    line-height: 1.6;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
 
-  /* Editorial headings: tight tracking, no synthetic weight */
+  /* Hierarchy comes from size and colour, not weight. Tracking only tightens
+     on display sizes; small text never goes negative. */
   h1, h2, h3, h4 {
-    letter-spacing: -0.035em;
-    line-height: 1.04;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0;
     text-wrap: balance;
+  }
+  h1 {
+    line-height: 1.05;
+    letter-spacing: -0.01em;
   }
 
   p {
@@ -140,7 +156,7 @@
   ::-webkit-scrollbar-thumb {
     background: var(--color-line-2);
     border: 3px solid var(--color-void);
-    border-radius: 99px;
+    border-radius: 5px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-line-bright);
@@ -150,24 +166,25 @@
 /* ============================================================
    COMPONENTS — emitted before utilities, so a `text-*` utility
    composed alongside these classes still wins the cascade.
-   (Declaring them in @layer utilities made `.mono-label` override
-   every colour utility placed next to it.)
    ============================================================ */
 
 @layer components {
-  /* Monospace metadata label — the recurring "instrument readout" voice */
+  /* Monospace label — sentence case, tabular, muted. The readout voice. */
   .mono-label {
     font-family: var(--font-mono);
     font-size: var(--text-mono-xs);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    line-height: 1rem;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
     color: var(--color-ink-3);
-    font-weight: 500;
   }
   .mono-meta {
     font-family: var(--font-mono);
     font-size: var(--text-mono-sm);
-    letter-spacing: 0.04em;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
     color: var(--color-ink-3);
   }
 }
@@ -191,73 +208,6 @@
     padding-inline: var(--shell-pad);
   }
 
-  /* Glass surface — depth without blur abuse */
-  .glass {
-    background: color-mix(in oklab, var(--color-surface) 72%, transparent);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid var(--color-line);
-  }
-
-  /* Panel: the workhorse card surface */
-  .panel {
-    position: relative;
-    background:
-      linear-gradient(
-        160deg,
-        color-mix(in oklab, var(--color-surface-2) 90%, transparent) 0%,
-        color-mix(in oklab, var(--color-surface) 70%, transparent) 100%
-      );
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-  }
-
-  /* Hairline that fades at both ends — used instead of hard rules */
-  .rule-fade {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-line-2) 15%,
-      var(--color-line-2) 85%,
-      transparent
-    );
-  }
-
-  /* Text gradient for display headings */
-  .ink-gradient {
-    background: linear-gradient(
-      172deg,
-      var(--color-ink) 0%,
-      var(--color-ink) 55%,
-      color-mix(in oklab, var(--color-ink) 80%, var(--color-void)) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .signal-gradient {
-    background: linear-gradient(
-      100deg,
-      var(--color-signal-pale) 0%,
-      var(--color-signal) 45%,
-      var(--color-violet) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Atmospheric radial glow, placed behind content */
-  .aura {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
-  }
-
   /* Hide visually, keep for screen readers */
   .sr-only-focusable:not(:focus):not(:focus-within) {
     position: absolute;
@@ -276,68 +226,11 @@
 }
 
 /* ============================================================
-   KEYFRAMES — all gated behind prefers-reduced-motion below
-   ============================================================ */
-
-@keyframes aura-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
-  50% { transform: translate3d(2%, -3%, 0) scale(1.07); opacity: 0.62; }
-}
-
-@keyframes pulse-node {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.25); }
-}
-
-@keyframes trace-line {
-  from { stroke-dashoffset: var(--dash, 200); }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes sheen {
-  from { transform: translateX(-120%); }
-  to { transform: translateX(220%); }
-}
-
-@keyframes scroll-cue {
-  0% { transform: translateY(-100%); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(320%); opacity: 0; }
-}
-
-@keyframes packet {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(calc(100vw)); }
-}
-
-@keyframes caret-blink {
-  0%, 45% { opacity: 1; }
-  55%, 100% { opacity: 0.15; }
-}
-
-.animate-aura { animation: aura-drift 18s var(--ease-in-out-soft) infinite; }
-.animate-node {
-  animation: pulse-node 3.2s var(--ease-in-out-soft) infinite;
-  /* The pulse scales. SVG elements otherwise transform about the SVG origin
-     (0,0), so an animated node drifted up to 25% down-and-right of where it
-     was drawn. fill-box + center scales each element about its own middle;
-     HTML elements fall back to their border box, which is already the case. */
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.animate-caret { animation: caret-blink 1.4s steps(1) infinite; }
-.animate-scroll-cue { animation: scroll-cue 2.2s var(--ease-in-out-soft) infinite; }
-.animate-packet { animation: packet 3.6s var(--ease-in-out-soft) infinite; }
-
-/* ============================================================
    REDUCED MOTION — the site must be fully usable and still
-   beautiful with every animation switched off.
+   composed with every animation switched off.
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -345,14 +238,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .animate-aura,
-  .animate-node,
-  .animate-caret,
-  .animate-scroll-cue,
-  .animate-packet {
-    animation: none !important;
-    opacity: 1 !important;
   }
 }
 

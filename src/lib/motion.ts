@@ -25,25 +25,26 @@ export function useReducedMotion(): boolean {
   );
 }
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+/** The one easing curve, shared with --ease in globals.css. */
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Content rises gently into place. Short enough never to delay reading. */
+/** One short fade and rise of 8px. Content is never unreadable while it enters. */
 export const rise: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 8 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: EASE },
+    transition: { duration: 0.4, ease: EASE },
   },
 };
 
 export const fade: Variants = {
   hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.7, ease: EASE } },
+  show: { opacity: 1, transition: { duration: 0.4, ease: EASE } },
 };
 
-/** Parent that staggers its children. Keep delays tight. */
-export function stagger(delayChildren = 0, staggerChildren = 0.07): Variants {
+/** Parent that staggers its children, 50ms apart. */
+export function stagger(delayChildren = 0, staggerChildren = 0.05): Variants {
   return {
     hidden: {},
     show: {
