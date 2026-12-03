@@ -19,6 +19,7 @@ export const roles: Role[] = [
     "capabilities": [
       "Computer Vision",
       "Face Verification & Liveness",
+      "Alpha Matting (VisionMatte)",
       "Threshold Calibration",
       "OCR & Document Intelligence",
       "Behavioral Feature Engineering",

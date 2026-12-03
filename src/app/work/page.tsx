@@ -16,7 +16,7 @@ export default function WorkPage() {
       <PageHeader
         index="04"
         label="Projects"
-        title="Four systems, built to be relied on"
+        title="Five systems, built to be relied on"
         lede="Each built for a workflow where a wrong answer has a cost."
       >
         <p className="mono-meta mt-6 flex items-start gap-2 text-ink-3">

@@ -6,6 +6,165 @@ import type { Project } from "./types";
  */
 export const projects: Project[] = [
   {
+    "slug": "visionmatte",
+    "title": "VisionMatte",
+    "subtitle": "In-House Person Matting Model",
+    "ownership": "Company project",
+    "ownershipNote": "Model weights stay in-house; results shown are measured",
+    "category": "Computer Vision · Deep Learning",
+    "period": "Oct 2026 — Present",
+    "role": "Data Analyst / Data Scientist — Xylium Global Services",
+    "tagline": "A compact CNN, trained from scratch, that separates a person from the background with soft hair edges — on a CPU, in about a tenth of a second.",
+    "cardSummary": "An in-house 9.6M-parameter alpha-matting model for selfie verification. It returns a per-pixel soft matte rather than a hard mask, so backgrounds can be blurred or replaced without a halo, and it runs server-side on CPU through ONNX Runtime.",
+    "focus": [
+      "Alpha matting & image segmentation",
+      "CNN architecture in PyTorch",
+      "Teacher-labelled soft edges",
+      "ONNX export & CPU inference"
+    ],
+    "challenge": {
+      "heading": "A hard mask leaves a halo",
+      "body": [
+        "The selfie verification flow needed to separate a person from the background in one front-camera photo, with no trimap, no user input and no depth sensor. Finding the person is the easy half. The hard half is the boundary: hair and fabric edges are partly transparent, and a binary mask turns them into a visible halo the moment the background is blurred or replaced. Off-the-shelf options sat at two extremes — a tiny mobile model with blurred edges, or a large research model far too heavy to run per request on a CPU server.",
+        "There was a second constraint: the model had to be ours. No ImageNet or third-party pretrained weights, training data with a clear licence position, and weights that never leave the company's servers."
+      ]
+    },
+    "approach": {
+      "heading": "Narrow at full resolution, wide where it is cheap",
+      "body": [
+        "I designed a compact encoder–decoder CNN in PyTorch with two outputs that are combined at the end: a semantic head that decides where the person is, at half resolution, and a light detail branch at full resolution that refines the soft edge. Keeping the network narrow at full resolution and wide at low resolution made it trainable on a single workstation — an earlier full-width variant was roughly 490 times slower per batch for comparable capacity.",
+        "Real selfie datasets only ship hard masks, which cannot teach a soft edge. Synthetic images supplied exact alpha; for real photos, a larger reference model's soft matte was used as the label in a thin band around the boundary, and only where it agreed with the dataset's own mask — so a wrong teacher could not teach a wrong answer. Every model generation was judged on held-out and fully unseen test sets using both segmentation (IoU) and matting metrics (edge gradient error, SAD), because the two disagree. The chosen model was exported to a single ONNX file, checked for numerical parity with PyTorch, and served on CPU."
+      ],
+      "pipeline": [
+        {
+          "label": "Capture",
+          "detail": "One RGB selfie of any size arrives; the runtime resizes it to 768 px on the long side, the resolution the model was validated at."
+        },
+        {
+          "label": "Encode",
+          "detail": "Inverted-residual stages compress the image from half to 1/32 resolution, with a global-context branch for scene layout."
+        },
+        {
+          "label": "Semantic head",
+          "detail": "The decoder fuses features back up to half resolution and predicts where the person is."
+        },
+        {
+          "label": "Detail branch",
+          "detail": "Four convolutions at full resolution refine the boundary from the photo itself, the decoder features and the semantic map."
+        },
+        {
+          "label": "Soft alpha matte",
+          "detail": "The two outputs combine into a per-pixel opacity between 0 and 1, upsampled to the original photo size."
+        },
+        {
+          "label": "Composite",
+          "detail": "The matte drives background blur, replacement or a transparent cut-out — only mattes and composites leave the server."
+        }
+      ]
+    },
+    "contribution": [
+      {
+        "title": "Designed and trained the model from scratch",
+        "detail": "A 9.6M-parameter CNN in PyTorch with a semantic head and a full-resolution detail branch, trained without any pretrained weights and improved over several model generations."
+      },
+      {
+        "title": "Built the training data and soft-edge labels",
+        "detail": "Combined about 207,000 synthetic images with exact alpha and about 15,000 real selfies, with realism augmentation (defocus, low resolution, JPEG). Soft edges on real photos came from a teacher model, used only where it agreed with the hard mask."
+      },
+      {
+        "title": "Set up an evaluation that measures the edge",
+        "detail": "Fixed metric conventions before looking at results, held out unseen portrait and matting benchmarks, and reported matting metrics alongside IoU — the two diverge, and the edge is what users see."
+      },
+      {
+        "title": "Exported and shipped it for CPU serving",
+        "detail": "Single-file ONNX export verified against PyTorch to within 4.6e-6, a serving runtime with regression tests for small inputs, and an internal FastAPI demo with live background blur."
+      }
+    ],
+    "architecture": {
+      "caption": "Model view, conceptual: one network, two outputs combined into a soft matte, served as a single ONNX file on CPU. Internal component detail and the training data's provenance records are intentionally omitted.",
+      "layers": [
+        {
+          "name": "Encoder",
+          "nodes": [
+            "Inverted-residual CNN stages",
+            "Global-context branch"
+          ]
+        },
+        {
+          "name": "Decoder & heads",
+          "nodes": [
+            "Upsample-fuse decoder",
+            "Semantic head (½ res)",
+            "Detail branch (full res)"
+          ]
+        },
+        {
+          "name": "Serving",
+          "nodes": [
+            "Single-file ONNX",
+            "ONNX Runtime (CPU)",
+            "FastAPI"
+          ]
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "group": "Deep Learning",
+        "items": [
+          "PyTorch",
+          "CNNs",
+          "Image Segmentation",
+          "Alpha Matting",
+          "Knowledge Distillation",
+          "Neural Networks"
+        ]
+      },
+      {
+        "group": "Data & Evaluation",
+        "items": [
+          "Synthetic Data",
+          "Data Augmentation",
+          "OpenCV",
+          "NumPy",
+          "Model Evaluation",
+          "Model Validation"
+        ]
+      },
+      {
+        "group": "Serving",
+        "items": [
+          "ONNX Export",
+          "ONNX Runtime",
+          "Model Inference",
+          "FastAPI",
+          "Python"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "value": "0.977 IoU",
+        "label": "On held-out close-up selfies",
+        "note": "779 test photos; 0.964 on a portrait set the model never saw in training."
+      },
+      {
+        "value": "18–28%",
+        "label": "Sharper edges than MediaPipe",
+        "note": "Lower gradient error on two unseen matting benchmarks — the edge quality a background replacement shows."
+      },
+      {
+        "value": "~120 ms",
+        "label": "Per photo on CPU",
+        "note": "9.6M parameters in a 39 MB ONNX file; about 45 ms per frame in live video mode."
+      }
+    ],
+    "learnings": [
+      "Data composition mattered more than model size. With the architecture unchanged, changing the mix of real and synthetic photos cut the failure count on an unseen test set by 74%, and in the first step one real photo was worth roughly fifty synthetic ones. A larger 35M-parameter variant was tested and rejected: better on distant people, worse on every edge measure, and slower."
+    ],
+    "confidentiality": "Built at Xylium Global Services. The model runs server-side only and its weights are never distributed; no code, weights, training data or customer photos appear here. Figures are from internal evaluations."
+  },
+  {
     "slug": "face-verification",
     "title": "Face Verification & Liveness",
     "subtitle": "Digital Identity Verification Platform",

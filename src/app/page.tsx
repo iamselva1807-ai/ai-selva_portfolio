@@ -18,6 +18,7 @@ const CHAPTERS: Chapter[] = [
   { id: "philosophy", label: "How I work" },
   { id: "capabilities", label: "Capabilities" },
   { id: "projects", label: "Projects" },
+  { id: "matte", label: "VisionMatte" },
   { id: "face", label: "Face verification" },
   { id: "document", label: "Document verification" },
   { id: "embedding", label: "Matching" },
@@ -28,7 +29,7 @@ const CHAPTERS: Chapter[] = [
 
 /**
  * The home page is the story: who → how → with what → what was built → what
- * the systems do (three scrubbed 3D scenes) → how it's built → what's being
+ * the systems do (four scrubbed 3D scenes) → how it's built → what's being
  * explored → how to reach me. Each chapter previews and
  * links onward; the detail lives on its own page, stated once.
  */

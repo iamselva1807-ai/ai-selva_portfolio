@@ -217,3 +217,36 @@ export function PipelineRailStill() {
     </svg>
   );
 }
+
+/** Head-and-shoulders outline in the 800 × 640 still frame. */
+const MATTE_PERSON =
+  "M400 96 C344 96 306 140 306 200 C306 248 326 284 352 304 L352 340 C300 352 214 372 176 420 L150 560 L650 560 L624 420 C586 372 500 352 448 340 L448 304 C474 284 494 248 494 200 C494 140 456 96 400 96 Z";
+const MATTE_STRANDS = [
+  "M338 128 C326 106 318 92 304 84",
+  "M362 106 C356 86 352 74 344 64",
+  "M400 96 C400 78 404 66 410 58",
+  "M438 106 C446 88 454 78 464 72",
+  "M462 128 C478 112 490 104 504 100",
+];
+
+/** VisionMatte final state: defocused clutter behind a matted figure with an amber soft edge. */
+export function MatteStill() {
+  return (
+    <svg {...svgProps}>
+      <g stroke={INK} strokeWidth={14} strokeLinecap="round" opacity={0.12}>
+        <line x1={40} y1={150} x2={760} y2={150} />
+        <line x1={40} y1={300} x2={240} y2={300} />
+        <line x1={560} y1={380} x2={760} y2={380} />
+        <line x1={150} y1={40} x2={150} y2={600} />
+        <line x1={660} y1={40} x2={660} y2={600} />
+      </g>
+      <path d={MATTE_PERSON} fill="var(--color-ink)" opacity={0.92} />
+      <path d={MATTE_PERSON} fill="none" stroke={VERDICT} strokeWidth={6} strokeLinejoin="round" opacity={0.55} />
+      <g fill="none" stroke={VERDICT} strokeWidth={2} strokeLinecap="round" opacity={0.8}>
+        {MATTE_STRANDS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+    </svg>
+  );
+}

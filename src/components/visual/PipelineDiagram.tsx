@@ -4,13 +4,18 @@ import { useState } from "react";
 import {
   Activity, Binary, CalendarClock, Camera, ChartColumn, CircleDot, Database, Fingerprint, Gauge,
   GitCompareArrows, Inbox, ListChecks, MousePointerClick, ScanFace, ScanLine, ScanText, ShieldAlert,
-  ShieldCheck, SlidersHorizontal, Sparkles, Table, type LucideIcon,
+  ShieldCheck, SlidersHorizontal, Sparkles, Table, Layers, Blend, Contrast, Focus, type LucideIcon,
 } from "lucide-react";
 import type { PipelineStep } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 /** Pick a glyph from the stage name, so any case study's pipeline gets icons. */
 const RULES: Array<[RegExp, LucideIcon]> = [
+  [/encode/i, Layers],
+  [/semantic/i, Focus],
+  [/detail branch/i, ScanLine],
+  [/alpha|matte/i, Contrast],
+  [/composite/i, Blend],
   [/liveness/i, ShieldCheck],
   [/capture/i, Camera],
   [/detect|align/i, ScanFace],

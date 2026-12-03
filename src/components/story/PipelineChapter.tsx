@@ -31,7 +31,7 @@ export default function PipelineChapter() {
     <ScrollScene
       id="architecture"
       chapter="How it's built"
-      index="07"
+      index="08"
       label="How it's built"
       title="Inside the verification pipeline"
       beats={beats}

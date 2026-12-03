@@ -9,7 +9,7 @@ export default function ResearchPreview() {
   return (
     <section id="research" data-chapter="Research" aria-labelledby="research-title" className="shell py-24 sm:py-32">
       <ChapterHeading
-        index="08"
+        index="09"
         label="Research & Engineering"
         id="research-title"
         title="Questions worked through, honestly"

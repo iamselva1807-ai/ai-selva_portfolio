@@ -10,6 +10,7 @@ import type { SceneProps } from "./types";
  * ships the static still for every scene.
  */
 export const SCENES = {
+  matte: dynamic(() => import("./MatteScene"), { ssr: false }),
   face: dynamic(() => import("./FaceCloudScene"), { ssr: false }),
   document: dynamic(() => import("./DocumentUnfoldScene"), { ssr: false }),
   embedding: dynamic(() => import("./EmbeddingSpaceScene"), { ssr: false }),
